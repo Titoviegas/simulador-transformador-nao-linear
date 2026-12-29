@@ -1,6 +1,6 @@
 # Simulador Numérico de Transformadores Monofásicos sob Saturação Magnética
 
-Simulador computacional no domínio do tempo desenvolvido para o Trabalho de Conclusão de Curso (TCC) em **Engenharia Elétrica — Universidade Federal de Santa Catarina (UFSC)** (*aprovado com nota 10,0*).
+Simulador computacional no domínio do tempo desenvolvido em **Python** para o Trabalho de Conclusão de Curso (TCC) em **Engenharia Elétrica — Universidade Federal de Santa Catarina (UFSC)** (*aprovado com nota 10,0*).
 
 > **Título do TCC:** *Dimensionamento e Modelagem de Transformadores Elétricos Monofásicos Considerando a Saturação Magnética*  
 > **Autor:** Tito Bertoni Viegas  
@@ -12,11 +12,19 @@ Simulador computacional no domínio do tempo desenvolvido para o Trabalho de Con
 
 A não linearidade magnética dos núcleos ferromagnéticos de aço silício influencia diretamente a corrente de excitação, a geração de distorções harmônicas e os transitórios severos de **corrente de *inrush*** na energização de transformadores.
 
-Este projeto implementa uma **aplicação desktop interativa em Python** (com protótipo original em MATLAB em `matlab/`) que resolve as equações diferenciais acopladas de um transformador monofásico pelo método de **Runge-Kutta de 4ª ordem (RK4)**, permitindo comparar três representações analíticas da curva de magnetização anisterética $B \times H$:
+Este projeto implementa uma **aplicação desktop interativa em Python** que resolve as equações diferenciais acopladas de um transformador monofásico pelo método de **Runge-Kutta de 4ª ordem (RK4)**, permitindo comparar três representações analíticas da curva de magnetização anisterética $B \times H$:
 
-1. **Modelo Linear** (sem saturação)
-2. **Equação de Fröhlich** ($B = \frac{H}{a + b|H|}$)
-3. **Tangente Hiperbólica** ($B = B_{\text{sat}} \tanh\!\left(\frac{\mu_r \mu_0 H}{B_{\text{sat}}}\right)$)
+1. **Modelo Linear** (sem saturação):
+
+$$B = \mu_r \mu_0 H$$
+
+2. **Equação de Fröhlich**:
+
+$$B = \frac{H}{a + b|H|}$$
+
+3. **Tangente Hiperbólica**:
+
+$$B = B_{\mathrm{sat}} \tanh\left(\frac{\mu_r \mu_0 H}{B_{\mathrm{sat}}}\right)$$
 
 ---
 
@@ -63,8 +71,6 @@ python simulador_transformador.py
 ```text
 simulador-transformador-nao-linear/
 ├── simulador_transformador.py   # Aplicação principal (GUI + solver RK4 + FFT + curve_fit)
-├── matlab/
-│   └── trafo_v5.m               # Script de referência desenvolvido em MATLAB
 ├── docs/
 │   ├── curva_magnetizacao_bh.png
 │   ├── corrente_inrush.png
@@ -78,4 +84,4 @@ simulador-transformador-nao-linear/
 
 ## English Summary
 
-Time-domain computational simulator for single-phase electrical transformers under magnetic core saturation, built in Python (`NumPy`, `SciPy`, `Matplotlib`, `Tkinter`) and MATLAB as an Electrical Engineering undergraduate thesis at **UFSC** (grade: 10.0/10.0). Solves coupled nonlinear ODEs via 4th-order Runge-Kutta (RK4) to compare Linear, Fröhlich, and Hyperbolic Tangent magnetization models fitted to experimental silicon-steel $B\text{–}H$ data, analyzing harmonic distortion (FFT) and severe inrush current transients across switching angles and overvoltage conditions.
+Time-domain computational simulator for single-phase electrical transformers under magnetic core saturation, built in Python (`NumPy`, `SciPy`, `Matplotlib`, `Tkinter`) as an Electrical Engineering undergraduate thesis at **UFSC** (grade: 10.0/10.0). Solves coupled nonlinear ODEs via 4th-order Runge-Kutta (RK4) to compare Linear, Fröhlich, and Hyperbolic Tangent magnetization models fitted to experimental silicon-steel $B\text{–}H$ data, analyzing harmonic distortion (FFT) and severe inrush current transients across switching angles and overvoltage conditions.
